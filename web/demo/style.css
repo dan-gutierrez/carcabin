@@ -125,6 +125,22 @@ body {
   color: var(--muted);
 }
 
+.source {
+  margin: 2px auto 0;
+  font-size: 13px;
+}
+
+.source a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.source a:hover {
+  color: var(--ink);
+}
+
 /* --- Stage ------------------------------------------------------------- */
 
 .stage {
@@ -383,6 +399,7 @@ body {
 .seat-btn:focus-visible,
 .chip:focus-visible,
 button:focus-visible,
+.source a:focus-visible,
 .song-link:focus-within {
   outline: 3px solid var(--focus);
   outline-offset: 3px;

@@ -2,6 +2,8 @@
 
 CarCabin simulates how music sounds from each seat in a car: speaker positions, distances, glass and seat reflections, cabin gain, both ears.
 
+**[Try it in your browser](https://dan-gutierrez.github.io/carcabin/)**
+
 ![demo](docs/demo.png)
 
 ## What it does
@@ -33,12 +35,16 @@ Requires macOS 14 or later.
 
 ### Web
 
+CarCabin is not published to npm. Work from a clone of the repository:
+
 ```sh
-cd web
+git clone https://github.com/dan-gutierrez/carcabin.git
+cd carcabin/web
 npm install
+npm run build
 ```
 
-Then install `carcabin` from this folder, or import from `web/src/index.ts` during development. `npm run build` writes the library as JavaScript plus type declarations in `web/dist/`; `package.json` points `main`, `module`, `types` and `exports` at those files. The library has no runtime dependencies, and the player module is the only part that needs a browser.
+`npm run build` writes the library as JavaScript plus type declarations in `web/dist/`; `package.json` points `main`, `module`, `types` and `exports` at those files. To use it from another project, point a dependency at the built folder, for example `npm install /path/to/carcabin/web`, or import `web/src/index.ts` during development. The library has no runtime dependencies, and the player module is the only part that needs a browser.
 
 ## Example: Swift
 
