@@ -5,7 +5,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/danguez4065-oss/carcabin"
+    "url": "https://github.com/dan-gutierrez/carcabin"
   },
   "type": "module",
   "main": "./dist/index.js",

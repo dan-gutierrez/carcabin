@@ -26,7 +26,7 @@ The same model exists twice: as a Swift package and as a TypeScript library with
 Add the package to your `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/danguez4065-oss/carcabin", from: "0.1.0")
+.package(url: "https://github.com/dan-gutierrez/carcabin", from: "0.1.0")
 ```
 
 Requires macOS 14 or later.
