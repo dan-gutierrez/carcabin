@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta
+      name="description"
+      content="Hear a music loop made in code as if you were sitting in each seat of a car. Runs entirely in the browser."
+    />
+    <title>CarCabin demo</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1117'/%3E%3Crect x='19' y='8' width='26' height='48' rx='11' fill='%233a5068' stroke='%238fb0cb' stroke-width='2'/%3E%3Crect x='24' y='17' width='16' height='9' rx='4' fill='%239dd6f5'/%3E%3Ccircle cx='27' cy='40' r='4' fill='%23f2b544'/%3E%3Ccircle cx='37' cy='40' r='4' fill='%2358d1a8'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="page" data-orientation="portrait">
+      <header class="hero">
+        <h1>CarCabin</h1>
+        <p class="lede">Pick a seat and hear how the music sounds from there.</p>
+        <p class="privacy">Runs in this tab. Nothing you pick is uploaded.</p>
+      </header>
+
+      <section class="stage" aria-label="Car and controls">
+        <div class="car-wrap" id="car-wrap">
+          <svg
+            id="car"
+            viewBox="0 0 440 640"
+            role="img"
+            aria-labelledby="car-title car-desc"
+          >
+            <title id="car-title">Top view of a car</title>
+            <desc id="car-desc">
+              Speakers are drawn around the cabin with their levels. Choose a
+              seat on the drawing to listen from there.
+            </desc>
+            <defs>
+              <filter id="blur-shadow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="12" />
+              </filter>
+              <filter id="glow-soft" x="-150%" y="-150%" width="400%" height="400%">
+                <feGaussianBlur stdDeviation="10" />
+              </filter>
+              <radialGradient id="body-grad" cx="40%" cy="32%" r="80%">
+                <stop offset="0" class="stop-body-hi" />
+                <stop offset="0.5" class="stop-body-mid" />
+                <stop offset="1" class="stop-body-lo" />
+              </radialGradient>
+              <radialGradient id="cabin-grad" cx="50%" cy="42%" r="75%">
+                <stop offset="0" class="stop-cabin-hi" />
+                <stop offset="1" class="stop-cabin-lo" />
+              </radialGradient>
+              <linearGradient id="glass-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" class="stop-glass-hi" />
+                <stop offset="1" class="stop-glass-lo" />
+              </linearGradient>
+              <linearGradient id="seat-grad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" class="stop-seat-hi" />
+                <stop offset="1" class="stop-seat-lo" />
+              </linearGradient>
+              <linearGradient id="seat-active-grad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" class="stop-seat-active-hi" />
+                <stop offset="1" class="stop-seat-active-lo" />
+              </linearGradient>
+              <linearGradient id="level-grad" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0" class="stop-level-lo" />
+                <stop offset="1" class="stop-level-hi" />
+              </linearGradient>
+            </defs>
+
+            <ellipse
+              class="ground-shadow"
+              cx="200"
+              cy="300"
+              rx="118"
+              ry="240"
+              filter="url(#blur-shadow)"
+            />
+
+            <g id="wheels" aria-hidden="true"></g>
+            <path id="body" class="car-body" d="" />
+            <path id="body-sheen" class="car-sheen" d="" />
+            <g id="side-glass" class="side-glass" aria-hidden="true"></g>
+            <rect id="cabin-floor" class="cabin-floor" x="100" y="160" width="200" height="280" rx="28" />
+            <g id="glass" class="glass" aria-hidden="true"></g>
+            <g id="dash" class="dash" aria-hidden="true"></g>
+            <g id="paths" aria-hidden="true"></g>
+            <g id="seats" aria-hidden="true"></g>
+            <g id="speakers" aria-hidden="true"></g>
+          </svg>
+          <div id="seat-layer" class="seat-layer" role="radiogroup" aria-label="Seat"></div>
+        </div>
+
+        <div class="bar">
+          <div class="types" role="radiogroup" aria-label="Car type">
+            <button type="button" class="chip" data-body="compactHatch" role="radio" aria-checked="false">Compact</button>
+            <button type="button" class="chip" data-body="sedan" role="radio" aria-checked="true">Sedan</button>
+            <button type="button" class="chip" data-body="wagon" role="radio" aria-checked="false">Wagon</button>
+            <button type="button" class="chip" data-body="suv" role="radio" aria-checked="false">SUV</button>
+          </div>
+          <div class="actions">
+            <button type="button" id="play" class="primary" aria-pressed="false">Play loop</button>
+            <button type="button" id="cabin-toggle" class="secondary" aria-pressed="true">Cabin on</button>
+          </div>
+        </div>
+
+        <div class="under">
+          <p class="readout" id="seat-readout" aria-live="polite">Sedan · Driver (left)</p>
+          <label class="song-link" for="file">
+            <input type="file" id="file" accept="audio/*" />
+            <span class="song-text">Use your own song</span>
+          </label>
+          <p class="hint" id="sound-hint">Levels at the speakers are the direct path to your nearer ear. Sound starts when you press Play.</p>
+          <p class="hint" id="file-status" hidden></p>
+        </div>
+      </section>
+
+      <section class="about">
+        <h2>What you are hearing</h2>
+        <p>
+          The model is a box the size of a cabin. Each speaker sends sound to
+          six faces (two side walls, windshield, rear, floor and roof), each
+          with its own absorption. Image sources add the reflections up to
+          order 12 and evaluate them at a left ear and a right ear offset
+          either side of the head. A head-shadow term dulls far-side arrivals
+          more at high frequencies. The result is one impulse response per
+          ear, and the music is played through both at once.
+        </p>
+        <p>
+          A car is not a small room with a centred listener. The driver's near
+          ear is about 30 cm from glass, so its first reflection arrives within
+          a couple of milliseconds and bright. The far ear waits much longer
+          and hears a duller reflection. Switch the cabin off to hear the
+          plain stereo loop for comparison.
+        </p>
+      </section>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
